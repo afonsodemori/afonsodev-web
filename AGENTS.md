@@ -10,7 +10,7 @@ Static site for afonso.dev, served by nginx (Docker Hardened Image `dhi.io/nginx
 - The resume keys in the locale files (`profile`, `experience`, `education`, `languages`, `skills`, `updated` and the section labels in `ui`) come from `scripts/import-resume.mjs`. Change the published Markdown resume and run `make import-resume`; don't edit those keys by hand.
 - `src/templates/`: page templates, JS functions returning HTML strings. Escape every interpolated value with `esc()` from `src/lib/html.mjs`.
 - `src/assets/`: CSS and JS, copied to `dist/assets/`.
-- `src/assets/js/contact.js`: the contact form. The API URL and Turnstile site key for each site host (production, staging) are in its `ENVIRONMENTS` table; other hosts use the local API and Turnstile's test key.
+- `src/assets/js/contact.js`: the contact form. Pages served from a production host (`afonso.dev`, `afonsodemori.com`; never `www`) post to `https://api.afonso.dev/contact`; every other host posts to `https://api.staging.afonso.dev/contact`. Hosts and Turnstile site keys are at the top of the file.
 - `public/`: files copied to `dist/` as they are, including the go-import pages for the Go projects (`api`, `fns-cli`, …).
 - `dist/`: build output that nginx serves (gitignored). Don't edit it directly.
 - `nginx/default.conf`: site config, packed into the image. `server_tokens off` stays on.

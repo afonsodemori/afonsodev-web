@@ -6,14 +6,11 @@
   const form = document.querySelector('form.contact-form');
   if (!form) return;
 
-  // API and Turnstile site key for each site host. Any other host (a local preview) gets the local API and
-  // Turnstile's public test key, which always passes.
-  const ENVIRONMENTS = {
-    'afonso.dev': { api: 'https://api.afonso.dev', sitekey: '0x4AAAAAACYga6jKWHDk8SGH' },
-    'staging.afonso.dev': { api: 'https://api.staging.afonso.dev', sitekey: '0x4AAAAAACkkrRDGldRdAsLC' },
-  };
-  const LOCAL = { api: 'http://api.afonsodev.localhost:8080', sitekey: '1x00000000000000000000AA' };
-  const env = ENVIRONMENTS[location.hostname] ?? LOCAL;
+  // Production hosts send to the production API; every other host (staging, local previews) to the staging API.
+  const PRODUCTION_HOSTS = ['afonso.dev', 'afonsodemori.com'];
+  const PRODUCTION = { api: 'https://api.afonso.dev', sitekey: '0x4AAAAAACYga6jKWHDk8SGH' };
+  const STAGING = { api: 'https://api.staging.afonso.dev', sitekey: '0x4AAAAAACkkrRDGldRdAsLC' };
+  const env = PRODUCTION_HOSTS.includes(location.hostname) ? PRODUCTION : STAGING;
 
   const TURNSTILE_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
   const FIELDS = ['name', 'email', 'subject', 'message'];
