@@ -1,0 +1,16 @@
+services:
+  app:
+    image: ghcr.io/afonsodemori/devcontainers/node:24-20261212-221742
+    command: sleep infinity
+    init: true
+    volumes:
+      - ..:/afonsodev-web
+      - shell-history:/commandhistory
+      - claude-config:/home/vscode/.claude
+      # Local mounts with other projects
+      - ../../../infra:/mnt/infra:ro
+      - ../../afonsodev-web.current:/mnt/afonsodev-web:ro
+
+volumes:
+  shell-history:
+  claude-config:

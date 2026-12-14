@@ -1,0 +1,14 @@
+{
+  "name": "afonsodev-web",
+  "dockerComposeFile": "compose.yml",
+  "service": "app",
+  "workspaceFolder": "/afonsodev-web",
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["EditorConfig.EditorConfig", "esbenp.prettier-vscode", "mkhl.shfmt", "Anthropic.claude-code"]
+    }
+  },
+
+  "postCreateCommand": "bash .devcontainer/install.sh"
+}
