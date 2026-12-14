@@ -1,0 +1,123 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  IMAGE: ghcr.io/afonsodemori/afonsodev-web
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compute image tag (<branch-slug>-<sha7>)
+        id: tag
+        run: |
+          slug=$(printf '%s' "$GITHUB_REF_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9._-]+/-/g; s/^[-.]+//; s/[-.]+$//' | cut -c1-100)
+          echo "tag=${slug}-${GITHUB_SHA::7}" >>"$GITHUB_OUTPUT"
+
+      - run: make build
+
+      - name: Write dist/health.json
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          jq -n --arg version "$TAG" --arg commit "$GITHUB_SHA" --arg built_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            '{status: "up", service: "afonsodev-web", version: $version, commit: $commit, built_at: $built_at}' \
+            >dist/health.json
+
+      - name: Check nginx config
+        run: |
+          command -v nginx >/dev/null || { sudo apt-get update && sudo apt-get install -y nginx; }
+          make check
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          retention-days: 1
+
+  image:
+    needs: build
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Log in to dhi.io
+        uses: docker/login-action@v4
+        with:
+          registry: dhi.io
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Log in to ghcr.io
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=raw,value=${{ needs.build.outputs.tag }}
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build for smoke test
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          tags: afonsodev-web:smoke
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke test
+        env:
+          TAG: ${{ needs.build.outputs.tag }}
+        run: |
+          docker run -d --name smoke -p 8080:8080 afonsodev-web:smoke
+          trap 'docker logs smoke' ERR
+          for _ in $(seq 1 20); do curl -fsS -o /dev/null localhost:8080/ && break; sleep 0.5; done
+          curl -fsS -o /dev/null localhost:8080/
+          curl -fsS localhost:8080/health.json | jq -e --arg tag "$TAG" '.version == $tag'
+          curl -sI localhost:8080/cv | tr -d '\r' | tee /dev/stderr | grep -qx 'Location: /resume'
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
