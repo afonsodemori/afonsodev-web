@@ -1,16 +1,17 @@
 # AGENTS.md
 
-Static site for afonso.dev, served by nginx (Docker Hardened Image `dhi.io/nginx:1-alpine3.23`, port 8080). New project: don't describe it as a migration from Cloudflare or CF Pages in code, commits or PRs. Using Cloudflare services (such as Turnstile on the contact form) is fine.
+Static site for afonso.dev, also served in production at afonsodemori.com (never `www`), by nginx (Docker Hardened Image `dhi.io/nginx:1-alpine3.23`, port 8080). New project: don't describe it as a migration from Cloudflare or CF Pages in code, commits or PRs. Using Cloudflare services (such as Turnstile on the contact form) is fine.
 
 ## Layout
 
 - One page per language: `/` (English, default), `/es`, `/pt`. Profile, resume and contact form are all on it.
+- Canonical URLs, hreflang links and the sitemap always use `https://afonso.dev` (`site.origin` in `scripts/build.mjs`), whichever domain serves the page, so search engines list only afonso.dev.
 - `scripts/build.mjs`: the build, plain Node with no dependencies (version in `.nvmrc`). No `package.json`.
 - `src/locales/{en,es,pt}.json`: all text, resume data included. English is the fallback: a key missing in `es`/`pt` uses the `en` value.
 - The resume keys in the locale files (`profile`, `experience`, `education`, `languages`, `skills`, `updated` and the section labels in `ui`) come from `scripts/import-resume.mjs`. Change the published Markdown resume and run `make import-resume`; don't edit those keys by hand.
 - `src/templates/`: page templates, JS functions returning HTML strings. Escape every interpolated value with `esc()` from `src/lib/html.mjs`.
-- `src/assets/`: CSS and JS, copied to `dist/assets/`.
-- `src/assets/js/contact.js`: the contact form. Pages served from a production host (`afonso.dev`, `afonsodemori.com`; never `www`) post to `https://api.afonso.dev/contact`; every other host posts to `https://api.staging.afonso.dev/contact`. Hosts and Turnstile site keys are at the top of the file.
+- `src/assets/`: CSS, JS, app icons and the sharing image (`icons/og.png`), copied to `dist/assets/`. `favicon.ico`, `apple-touch-icon.png` and `manifest.json` are in `public/`, at the site root.
+- `src/assets/js/contact.js`: the contact form. Pages served from a production host (`afonso.dev`, `afonsodemori.com`; never `www`) post to `https://api.afonso.dev/contact`; every other host, `make preview` included, posts to `https://api.staging.afonso.dev/contact`. Hosts and Turnstile site keys are at the top of the file.
 - `public/`: files copied to `dist/` as they are, including the go-import pages for the Go projects (`api`, `fns-cli`, …).
 - `dist/`: build output that nginx serves (gitignored). Don't edit it directly.
 - `nginx/default.conf`: site config, packed into the image. `server_tokens off` stays on.
@@ -26,6 +27,8 @@ Static site for afonso.dev, served by nginx (Docker Hardened Image `dhi.io/nginx
 - `make check`: validate the nginx config (`default.conf` and `redirects.conf`) with `nginx -t`.
 - `make preview`: serve `dist/` with the production site config at http://localhost:8080.
 - The devcontainer has no Docker. Check changes with `make check`, `make preview` and `curl`, not by building the image.
+- Playwright (global, with Chromium) is in the devcontainer for browser checks against `make preview`. An ES module can't `import` a global package: load it with `createRequire(globalRoot + '/')('playwright')`, where `globalRoot` is the output of `npm root -g`.
+- The devcontainer's `system-ui` font has no bold, so screenshots show every weight as regular. To check weights, inject `:root { --font-sans: FreeSans, sans-serif; }` into the page.
 
 ## CI
 
@@ -48,3 +51,4 @@ Static site for afonso.dev, served by nginx (Docker Hardened Image `dhi.io/nginx
 ## Before committing
 
 - `make build && make check && make preview`, then check the changed routes, for example `curl -I localhost:8080/es`.
+- For changes to pages or styles, also look at them with Playwright: light and dark, a desktop width and a phone width (390px).
