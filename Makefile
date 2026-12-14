@@ -1,7 +1,11 @@
 PREVIEW_DIR := $(CURDIR)/.preview
 PROD_ROOT := /usr/share/nginx/html
 
-.PHONY: preview
+.PHONY: build preview
+
+## Copy public/ into dist/ (no build tooling yet)
+build:
+	@rm -rf dist && cp -r public dist
 
 ## Serve dist/ with the production nginx site config at http://localhost:8080
 preview:

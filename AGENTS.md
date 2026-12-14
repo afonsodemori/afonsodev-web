@@ -1,0 +1,36 @@
+# AGENTS.md
+
+Static site for afonso.dev, served by nginx (Docker Hardened Image `dhi.io/nginx:1-alpine3.23`, port 8080). New project. There's no Cloudflare in it, so don't mention Cloudflare or CF Pages in code, commits or PRs.
+
+## Layout
+
+- `public/`: site sources (HTML), including the go-import pages for the Go projects (`api`, `fns-cli`, …).
+- `dist/`: build output that nginx serves (gitignored). Don't edit it directly.
+- `nginx/default.conf`: site config, packed into the image. `server_tokens off` stays on.
+- `nginx/redirects.conf`: redirects and go-import subpath rewrites.
+- `nginx/preview.conf`: used only by `make preview`.
+- `.dockerignore`: an allowlist. If the Dockerfile copies a new file, add it here too.
+- `.data/`: the user's local, gitignored scripts. `.data/build.sh` builds and **pushes** the image (`ghcr.io/afonsodemori/afonsodev-web`), so never run it unless asked.
+
+## Commands
+
+- `make build`: copy `public/` into `dist/`.
+- `make preview`: serve `dist/` with the production site config at http://localhost:8080.
+- The devcontainer has no Docker. Check changes with `make preview`, `curl` and `nginx -t`, not by building the image.
+
+## Conventions
+
+- Formatting follows EditorConfig and Prettier: 2 spaces, LF, 120 columns, single quotes. Format shell scripts with shfmt.
+- New Go project: add `public/<name>.html` (copy an existing go-import page) and `location ^~ /<name>/ { rewrite ^ /<name> last; }` in `nginx/redirects.conf`.
+
+## Git workflow
+
+- Branch off an up-to-date `main` and name the branch `<type>/<short-desc>`, for example `feat/nginx-redirects`.
+- Feature branches go back into `main` through a PR. The repo only allows squash merges.
+- Use Conventional Commits: `type(scope): summary` (`feat`, `fix`, `chore`, `docs`, `refactor`). **PR titles must follow it too**.
+- Agents may commit on feature branches, but never commit directly to `main`.
+- Agents must **not** push, open a PR or merge a PR unless explicitly asked.
+
+## Before committing
+
+- `make build && make preview`, then check the changed routes, for example `curl -I localhost:8080/cv`.
