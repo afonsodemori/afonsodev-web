@@ -14,7 +14,6 @@ const DIST = join(ROOT, 'dist');
 
 const site = {
   origin: 'https://afonso.dev',
-  contactEndpoint: 'https://api.afonso.dev/contact',
   // English is the default (served at /) and the fallback for missing keys.
   locales: [
     { code: 'en', label: 'English', path: '/', file: 'index.html' },
@@ -55,7 +54,7 @@ const translations = Object.fromEntries(
 // 3. One page per language.
 for (const locale of site.locales) {
   const t = translations[locale.code];
-  write(locale.file, layout({ site, locale, t, path: locale.path, body: page({ site, t }) }));
+  write(locale.file, layout({ site, locale, t, path: locale.path, body: page({ t }) }));
 }
 
 // 4. 404 page (English).

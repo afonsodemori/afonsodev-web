@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Static site for afonso.dev, served by nginx (Docker Hardened Image `dhi.io/nginx:1-alpine3.23`, port 8080). New project. There's no Cloudflare in it, so don't mention Cloudflare or CF Pages in code, commits or PRs.
+Static site for afonso.dev, served by nginx (Docker Hardened Image `dhi.io/nginx:1-alpine3.23`, port 8080). New project: don't describe it as a migration from Cloudflare or CF Pages in code, commits or PRs. Using Cloudflare services (such as Turnstile on the contact form) is fine.
 
 ## Layout
 
@@ -10,6 +10,7 @@ Static site for afonso.dev, served by nginx (Docker Hardened Image `dhi.io/nginx
 - The resume keys in the locale files (`profile`, `experience`, `education`, `languages`, `skills`, `updated` and the section labels in `ui`) come from `scripts/import-resume.mjs`. Change the published Markdown resume and run `make import-resume`; don't edit those keys by hand.
 - `src/templates/`: page templates, JS functions returning HTML strings. Escape every interpolated value with `esc()` from `src/lib/html.mjs`.
 - `src/assets/`: CSS and JS, copied to `dist/assets/`.
+- `src/assets/js/contact.js`: the contact form. The API URL and Turnstile site key for each site host (production, staging) are in its `ENVIRONMENTS` table; other hosts use the local API and Turnstile's test key.
 - `public/`: files copied to `dist/` as they are, including the go-import pages for the Go projects (`api`, `fns-cli`, …).
 - `dist/`: build output that nginx serves (gitignored). Don't edit it directly.
 - `nginx/default.conf`: site config, packed into the image. `server_tokens off` stays on.

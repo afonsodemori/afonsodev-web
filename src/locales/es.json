@@ -24,9 +24,18 @@
     "subject": "Asunto",
     "message": "Mensaje",
     "submit": "Enviar mensaje",
-    "submitting": "Enviando...",
-    "success": "¡Tu mensaje se envió con éxito!",
-    "failure": "No se pudo enviar. Por favor, inténtalo de nuevo."
+    "emailInstead": "¿Prefieres el correo? Escríbeme a",
+    "messages": {
+      "submitting": "Enviando...",
+      "success": "¡Tu mensaje se envió con éxito!",
+      "failure": "No se pudo enviar. Por favor, inténtalo de nuevo.",
+      "unexpected": "Ocurrió un error. Por favor, inténtalo de nuevo.",
+      "missingFields": "Por favor, completa todos los campos obligatorios.",
+      "invalidEmail": "Dirección de correo electrónico no válida",
+      "captchaInvalid": "La verificación falló. Por favor, inténtalo de nuevo.",
+      "captchaMissing": "Falta la verificación. Por favor, completa el desafío.",
+      "loadError": "No se pudo cargar la verificación antispam, así que el formulario no se puede enviar. Por favor, escríbeme por correo."
+    }
   },
   "profile": {
     "fullName": "Afonso de Mori Ayres da Silva",

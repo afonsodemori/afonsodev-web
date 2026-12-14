@@ -13,10 +13,11 @@ const bullets = (items) => (items?.length ? `<ul>${each(items, (b) => `<li>${esc
 
 /**
  * The single page of each language: profile, resume sections and contact form.
- * @param {{ site: object, t: object }} ctx
+ * @param {{ t: object }} ctx
  */
-export default function page({ site, t }) {
+export default function page({ t }) {
   const { profile } = t;
+  const email = profile.details.find((d) => d.href?.startsWith('mailto:'));
 
   return `      <section class="intro" aria-labelledby="name">
         <h1 id="name">${esc(profile.fullName)}</h1>
@@ -68,7 +69,9 @@ export default function page({ site, t }) {
 
       <section aria-labelledby="contact">
         <h2 id="contact">${esc(t.ui.contact)}</h2>
-        <form method="post" action="${esc(site.contactEndpoint)}">
+        <form class="contact-form" ${Object.entries(t.contact.messages)
+          .map(([key, text]) => `data-msg-${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}="${esc(text)}"`)
+          .join(' ')}>
           <p>
             <label for="contact-name">${esc(t.contact.name)}</label>
             <input id="contact-name" name="name" type="text" autocomplete="name" required />
@@ -85,9 +88,11 @@ export default function page({ site, t }) {
             <label for="contact-message">${esc(t.contact.message)}</label>
             <textarea id="contact-message" name="message" rows="8" required></textarea>
           </p>
-          <p><button type="submit">${esc(t.contact.submit)}</button></p>
+          <div class="turnstile"></div>
+          <p><button type="submit" disabled>${esc(t.contact.submit)}</button></p>
           <p role="status" aria-live="polite" hidden></p>
         </form>
+        <p>${esc(t.contact.emailInstead)} <a href="${esc(email.href)}">${esc(email.text)}</a></p>
       </section>
       <script src="/assets/js/contact.js" defer></script>`;
 }

@@ -21,6 +21,8 @@
   --accent-soft: #e3f5f0;
   --on-accent: #ffffff;
   --focus: #00745f;
+  --danger: #b3261e;
+  --danger-soft: #fbeaea;
 
   --header-height: 3.5rem;
   --content-width: 46rem;
@@ -40,6 +42,8 @@
     --accent-soft: #15302b;
     --on-accent: #0b1a17;
     --focus: #3ddbb8;
+    --danger: #ff8a80;
+    --danger-soft: #3a1d1c;
   }
 }
 
@@ -510,7 +514,16 @@ button:hover {
 
 button:disabled {
   opacity: 0.6;
+  cursor: not-allowed;
+}
+
+form[aria-busy='true'] button {
   cursor: progress;
+}
+
+/* Turnstile's widget is 65px tall: keep the space so the form doesn't jump when it appears. */
+.turnstile {
+  min-height: 65px;
 }
 
 [role='status'] {
@@ -518,6 +531,11 @@ button:disabled {
   border-left: 3px solid var(--accent);
   border-radius: var(--radius);
   background: var(--accent-soft);
+}
+
+[role='status'][data-state='error'] {
+  border-left-color: var(--danger);
+  background: var(--danger-soft);
 }
 
 /* ---------- Footer ---------- */

@@ -56,9 +56,18 @@
     "subject": "Subject",
     "message": "Message",
     "submit": "Send message",
-    "submitting": "Sending...",
-    "success": "Your message was sent successfully!",
-    "failure": "Failed to submit. Please try again."
+    "emailInstead": "Prefer email? Write to",
+    "messages": {
+      "submitting": "Sending...",
+      "success": "Your message was sent successfully!",
+      "failure": "Failed to submit. Please try again.",
+      "unexpected": "An error occurred. Please try again.",
+      "missingFields": "Please fill in all required fields.",
+      "invalidEmail": "Invalid email address",
+      "captchaInvalid": "Verification failed. Please try again.",
+      "captchaMissing": "Missing verification. Please complete the challenge.",
+      "loadError": "The spam check couldn't load, so the form can't be sent. Please email me instead."
+    }
   },
   "notFound": {
     "title": "Page not found",
