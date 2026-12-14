@@ -7,7 +7,7 @@
   },
   "ui": {
     "skip": "Skip to content",
-    "sections": "Sections",
+    "onThisPage": "On this page",
     "language": "Language",
     "contact": "Contact",
     "present": "Present",

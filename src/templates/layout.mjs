@@ -39,19 +39,7 @@ export default function layout({ site, locale, t, path, body, nav = true }) {
     <a class="skip-link" href="#content">${esc(t.ui.skip)}</a>
     <header class="site-header">
       <a class="site-name" href="${esc(locale.path)}">${esc(t.profile.name)}</a>
-      ${
-        nav
-          ? `<nav aria-label="${esc(t.ui.sections)}">
-        <ul>
-          <li><a href="#experience">${esc(t.ui.experience)}</a></li>
-          <li><a href="#education">${esc(t.ui.education)}</a></li>
-          <li><a href="#skills">${esc(t.ui.skills)}</a></li>
-          <li><a href="#contact">${esc(t.ui.contact)}</a></li>
-        </ul>
-      </nav>`
-          : ''
-      }
-      <nav aria-label="${esc(t.ui.language)}">
+      <nav class="lang-nav" aria-label="${esc(t.ui.language)}">
         <ul>
           ${each(
             site.locales,
@@ -63,14 +51,27 @@ export default function layout({ site, locale, t, path, body, nav = true }) {
         </ul>
       </nav>
     </header>
-    <main id="content">
+    <div class="page${nav ? '' : ' page--plain'}">
+      ${
+        nav
+          ? `<nav class="toc" aria-labelledby="toc-title">
+        <p class="toc-title" id="toc-title">${esc(t.ui.onThisPage)}</p>
+        <ul>
+          ${each(
+            ['profile', 'experience', 'education', 'languages', 'skills', 'contact'],
+            (id) => `<li><a href="#${id}">${esc(t.ui[id])}</a></li>`,
+          )}
+        </ul>
+      </nav>`
+          : ''
+      }
+      <main id="content">
 ${body}
-    </main>
-    <footer class="site-footer">
-      <p>
-        ${esc(t.updated.label)}: <time datetime="${esc(t.updated.date)}">${esc(t.updated.text)}</time>
-      </p>
-    </footer>
+      </main>
+      <footer class="site-footer">
+        <p>${esc(t.updated.label)}: <time datetime="${esc(t.updated.date)}">${esc(t.updated.text)}</time></p>
+      </footer>
+    </div>
   </body>
 </html>
 `;
