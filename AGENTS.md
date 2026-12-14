@@ -15,8 +15,14 @@ Static site for afonso.dev, served by nginx (Docker Hardened Image `dhi.io/nginx
 ## Commands
 
 - `make build`: copy `public/` into `dist/`.
+- `make check`: validate the nginx config (`default.conf` and `redirects.conf`) with `nginx -t`.
 - `make preview`: serve `dist/` with the production site config at http://localhost:8080.
-- The devcontainer has no Docker. Check changes with `make preview`, `curl` and `nginx -t`, not by building the image.
+- The devcontainer has no Docker. Check changes with `make check`, `make preview` and `curl`, not by building the image.
+
+## CI
+
+- `.github/workflows/ci.yml` runs the `build` job (`make build`, `make check`) on every push.
+- The `image` job pushes `ghcr.io/afonsodemori/afonsodev-web:<branch-slug>-<sha7>`: automatically on `main` (plus `latest`), on other branches only when the workflow is run by hand.
 
 ## Conventions
 
@@ -33,4 +39,4 @@ Static site for afonso.dev, served by nginx (Docker Hardened Image `dhi.io/nginx
 
 ## Before committing
 
-- `make build && make preview`, then check the changed routes, for example `curl -I localhost:8080/cv`.
+- `make build && make check && make preview`, then check the changed routes, for example `curl -I localhost:8080/cv`.
