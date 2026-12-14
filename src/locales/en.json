@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "lang": "en",
+    "locale": "en_US",
+    "title": "Afonso de Mori - Software Engineer - Spain",
+    "description": "Afonso de Mori, Software Engineer in Spain with 18+ years of backend experience."
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "sections": "Sections",
+    "language": "Language",
+    "experience": "Experience",
+    "education": "Education",
+    "languages": "Languages",
+    "skills": "Skills",
+    "contact": "Contact",
+    "technologies": "Technologies",
+    "present": "Present",
+    "download": "Download"
+  },
+  "profile": {
+    "name": "Afonso de Mori",
+    "headline": "Software Engineer",
+    "location": "TODO",
+    "summary": "TODO",
+    "links": [
+      { "label": "LinkedIn", "href": "https://www.linkedin.com/in/afonsodemori/" },
+      { "label": "GitHub", "href": "https://github.com/afonsodemori" }
+    ]
+  },
+  "experience": [
+    {
+      "company": "TODO company",
+      "place": "TODO place",
+      "role": "TODO role",
+      "start": "2023-10",
+      "end": "2026-06",
+      "bullets": ["TODO"],
+      "tech": ["TODO"]
+    }
+  ],
+  "education": [],
+  "languages": [],
+  "skills": [],
+  "contact": {
+    "intro": "TODO",
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "submit": "Send",
+    "sent": "TODO",
+    "error": "TODO"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist.",
+    "back": "Go to the home page"
+  }
+}

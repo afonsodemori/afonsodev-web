@@ -4,7 +4,12 @@ Static site for afonso.dev, served by nginx (Docker Hardened Image `dhi.io/nginx
 
 ## Layout
 
-- `public/`: site sources (HTML), including the go-import pages for the Go projects (`api`, `fns-cli`, …).
+- One page per language: `/` (English, default), `/es`, `/pt`. Profile, resume and contact form are all on it.
+- `scripts/build.mjs`: the build, plain Node with no dependencies (version in `.nvmrc`). No `package.json`.
+- `src/locales/{en,es,pt}.json`: all text, resume data included. English is the fallback: a key missing in `es`/`pt` uses the `en` value.
+- `src/templates/`: page templates, JS functions returning HTML strings. Escape every interpolated value with `esc()` from `src/lib/html.mjs`.
+- `src/assets/`: CSS and JS, copied to `dist/assets/`.
+- `public/`: files copied to `dist/` as they are, including the go-import pages for the Go projects (`api`, `fns-cli`, …).
 - `dist/`: build output that nginx serves (gitignored). Don't edit it directly.
 - `nginx/default.conf`: site config, packed into the image. `server_tokens off` stays on.
 - `nginx/redirects.conf`: redirects and go-import subpath rewrites.
@@ -14,7 +19,7 @@ Static site for afonso.dev, served by nginx (Docker Hardened Image `dhi.io/nginx
 
 ## Commands
 
-- `make build`: copy `public/` into `dist/`.
+- `make build`: build the site into `dist/` (`node scripts/build.mjs`).
 - `make check`: validate the nginx config (`default.conf` and `redirects.conf`) with `nginx -t`.
 - `make preview`: serve `dist/` with the production site config at http://localhost:8080.
 - The devcontainer has no Docker. Check changes with `make check`, `make preview` and `curl`, not by building the image.
@@ -39,4 +44,4 @@ Static site for afonso.dev, served by nginx (Docker Hardened Image `dhi.io/nginx
 
 ## Before committing
 
-- `make build && make check && make preview`, then check the changed routes, for example `curl -I localhost:8080/cv`.
+- `make build && make check && make preview`, then check the changed routes, for example `curl -I localhost:8080/es`.

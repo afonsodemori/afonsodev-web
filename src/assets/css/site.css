@@ -1,0 +1,15 @@
+/*
+ * Site styles. TODO:
+ * - slim top bar + single centered reading column
+ * - system font stack
+ * - light/dark via prefers-color-scheme
+ * - @media print: hide nav and the contact form
+ */
+
+.skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

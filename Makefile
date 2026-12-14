@@ -4,9 +4,9 @@ NGINX := nginx -p $(PREVIEW_DIR) -e stderr -c $(CURDIR)/nginx/preview.conf
 
 .PHONY: build check preview preview-config
 
-## Copy public/ into dist/ (no build tooling yet)
+## Build the site into dist/: public/, src/assets/ and one page per language
 build:
-	@rm -rf dist && cp -r public dist
+	@node scripts/build.mjs
 
 ## Validate the nginx config (default.conf + redirects.conf)
 check: preview-config

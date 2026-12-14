@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "lang": "es",
+    "locale": "es_ES",
+    "title": "Afonso de Mori - Ingeniero de software - España"
+  },
+  "ui": {
+    "skip": "Saltar al contenido",
+    "experience": "Experiencia",
+    "education": "Formación",
+    "contact": "Contacto"
+  }
+}
