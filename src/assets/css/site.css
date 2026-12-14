@@ -16,11 +16,12 @@
   --text: #1d1f23;
   --text-muted: #555c68;
   --border: #e2e4e8;
-  --accent: #00745f;
-  --accent-hover: #005c4b;
-  --accent-soft: #e3f5f0;
+  /* From the logo's gradient (#6d1daa → #272973). */
+  --accent: #6d1daa;
+  --accent-hover: #52178a;
+  --accent-soft: #f3ebfa;
   --on-accent: #ffffff;
-  --focus: #00745f;
+  --focus: #6d1daa;
   --danger: #b3261e;
   --danger-soft: #fbeaea;
 
@@ -37,11 +38,11 @@
     --text: #e7e8eb;
     --text-muted: #a3a9b4;
     --border: #2b2e34;
-    --accent: #3ddbb8;
-    --accent-hover: #7ae8cf;
-    --accent-soft: #15302b;
-    --on-accent: #0b1a17;
-    --focus: #3ddbb8;
+    --accent: #c4a0f5;
+    --accent-hover: #dcc6fa;
+    --accent-soft: #2a1f3d;
+    --on-accent: #1a0f2b;
+    --focus: #c4a0f5;
     --danger: #ff8a80;
     --danger-soft: #3a1d1c;
   }
@@ -193,10 +194,9 @@ a:hover {
 
 .site-name::before {
   content: '';
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 0.1875rem;
-  background: var(--accent);
+  width: 1.5rem;
+  height: 1.5rem;
+  background: url('/assets/icons/favicon-192.png') center / contain no-repeat;
 }
 
 .site-name:hover {
