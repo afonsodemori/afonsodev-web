@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Static site for afonso.dev, also served in production at afonsodemori.com (never `www`), by nginx (Docker Hardened Image `dhi.io/nginx:1-alpine3.23`, port 8080). New project: don't describe it as a migration from Cloudflare or CF Pages in code, commits or PRs. Using Cloudflare services (such as Turnstile on the contact form) is fine.
+Static site for afonso.dev, also served in production at afonsodemori.com (never `www`), by nginx (Docker Hardened Image `dhi.io/nginx:1-alpine3.23`, port 8080).
 
 ## Layout
 
