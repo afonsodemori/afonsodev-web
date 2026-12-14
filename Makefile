@@ -17,7 +17,7 @@ check: preview-config
 	@$(NGINX) -t
 
 ## Serve dist/ with the production nginx site config at http://localhost:8080
-preview: preview-config
+preview: build preview-config
 	@echo "Serving dist/ at http://localhost:8080 (Ctrl+C to stop)"
 	@$(NGINX) -g 'daemon off;'
 
