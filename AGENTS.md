@@ -7,6 +7,7 @@ Static site for afonso.dev, served by nginx (Docker Hardened Image `dhi.io/nginx
 - One page per language: `/` (English, default), `/es`, `/pt`. Profile, resume and contact form are all on it.
 - `scripts/build.mjs`: the build, plain Node with no dependencies (version in `.nvmrc`). No `package.json`.
 - `src/locales/{en,es,pt}.json`: all text, resume data included. English is the fallback: a key missing in `es`/`pt` uses the `en` value.
+- The resume keys in the locale files (`profile`, `experience`, `education`, `languages`, `skills`, `updated` and the section labels in `ui`) come from `scripts/import-resume.mjs`. Change the published Markdown resume and run `make import-resume`; don't edit those keys by hand.
 - `src/templates/`: page templates, JS functions returning HTML strings. Escape every interpolated value with `esc()` from `src/lib/html.mjs`.
 - `src/assets/`: CSS and JS, copied to `dist/assets/`.
 - `public/`: files copied to `dist/` as they are, including the go-import pages for the Go projects (`api`, `fns-cli`, …).
@@ -20,6 +21,7 @@ Static site for afonso.dev, served by nginx (Docker Hardened Image `dhi.io/nginx
 ## Commands
 
 - `make build`: build the site into `dist/` (`node scripts/build.mjs`).
+- `make import-resume`: fetch the published resumes (en, es, pt) and update the locale files. Needs network; `make build` doesn't.
 - `make check`: validate the nginx config (`default.conf` and `redirects.conf`) with `nginx -t`.
 - `make preview`: serve `dist/` with the production site config at http://localhost:8080.
 - The devcontainer has no Docker. Check changes with `make check`, `make preview` and `curl`, not by building the image.

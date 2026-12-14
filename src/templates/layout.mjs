@@ -9,10 +9,11 @@ export default function layout({ site, locale, t, path, body, nav = true }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: t.profile.name,
+    name: t.profile.fullName,
+    alternateName: t.profile.name,
     jobTitle: t.profile.headline,
     url: site.origin,
-    sameAs: (t.profile.links ?? []).map((link) => link.href).filter((href) => href.startsWith('https://')),
+    sameAs: t.profile.details.map((d) => d.href).filter((href) => href?.startsWith('https://')),
   };
 
   return `<!doctype html>
@@ -66,7 +67,9 @@ export default function layout({ site, locale, t, path, body, nav = true }) {
 ${body}
     </main>
     <footer class="site-footer">
-      <p>© ${new Date().getFullYear()} ${esc(t.profile.name)}</p>
+      <p>
+        ${esc(t.updated.label)}: <time datetime="${esc(t.updated.date)}">${esc(t.updated.text)}</time>
+      </p>
     </footer>
   </body>
 </html>

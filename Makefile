@@ -2,11 +2,15 @@ PREVIEW_DIR := $(CURDIR)/.preview
 PROD_ROOT := /usr/share/nginx/html
 NGINX := nginx -p $(PREVIEW_DIR) -e stderr -c $(CURDIR)/nginx/preview.conf
 
-.PHONY: build check preview preview-config
+.PHONY: build import-resume check preview preview-config
 
 ## Build the site into dist/: public/, src/assets/ and one page per language
 build:
 	@node scripts/build.mjs
+
+## Update the resume keys of src/locales/*.json from the published Markdown resumes
+import-resume:
+	@node scripts/import-resume.mjs
 
 ## Validate the nginx config (default.conf + redirects.conf)
 check: preview-config

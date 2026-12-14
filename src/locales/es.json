@@ -2,12 +2,362 @@
   "meta": {
     "lang": "es",
     "locale": "es_ES",
-    "title": "Afonso de Mori - Ingeniero de software - España"
+    "title": "Afonso de Mori - Ingeniero de Software - España",
+    "description": "Afonso de Mori, Ingeniero de Software en España con más de 18 años de experiencia en backend."
   },
   "ui": {
     "skip": "Saltar al contenido",
+    "sections": "Secciones",
+    "language": "Idioma",
+    "contact": "Contacto",
+    "present": "Actualidad",
+    "profile": "Perfil",
     "experience": "Experiencia",
+    "technologies": "Tecnologías",
     "education": "Formación",
-    "contact": "Contacto"
+    "languages": "Idiomas",
+    "skills": "Habilidades"
+  },
+  "contact": {
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "subject": "Asunto",
+    "message": "Mensaje",
+    "submit": "Enviar mensaje",
+    "submitting": "Enviando...",
+    "success": "¡Tu mensaje se envió con éxito!",
+    "failure": "No se pudo enviar. Por favor, inténtalo de nuevo."
+  },
+  "profile": {
+    "fullName": "Afonso de Mori Ayres da Silva",
+    "headline": "Ingeniero de Software",
+    "details": [
+      {
+        "label": "Ubicación",
+        "text": "Fuentesaúco, España (Solo remoto)"
+      },
+      {
+        "label": "Correo",
+        "text": "me@afonso.dev",
+        "href": "mailto:me@afonso.dev"
+      },
+      {
+        "label": "Teléfono",
+        "text": "+34 602 443 854 (WhatsApp disponible)",
+        "href": "tel:+34602443854"
+      },
+      {
+        "label": "LinkedIn",
+        "text": "https://www.linkedin.com/in/afonsodemori/",
+        "href": "https://www.linkedin.com/in/afonsodemori/"
+      },
+      {
+        "label": "GitHub",
+        "text": "https://github.com/afonsodemori",
+        "href": "https://github.com/afonsodemori"
+      }
+    ],
+    "summary": "Ingeniero de Software Backend con más de 18 años de experiencia, especializado en PHP, Symfony y MySQL. Con experiencia en prácticas DevOps y tecnologías frontend, con foco en arquitectura limpia y mantenibilidad. Comprometido con el aprendizaje continuo y la excelencia técnica."
+  },
+  "experience": [
+    {
+      "company": "Platinium Group S.A.M.",
+      "place": "Mónaco (Remoto)",
+      "role": "Desarrollador Backend Sénior",
+      "start": {
+        "date": "2023-10",
+        "label": "octubre de 2023"
+      },
+      "end": {
+        "date": "2026-06",
+        "label": "junio de 2026"
+      },
+      "bullets": [
+        "Miembro del Core team en el desarrollo y mantenimiento de la API principal (PHP 8.4, Symfony 7.4) y múltiples clientes y librerías (PHP 7.4–8.4) para una plataforma global de ticketing utilizada por grandes marcas de la industria deportiva.",
+        "Aplicación de Domain-Driven Design (DDD), Arquitectura Hexagonal, principios SOLID y Test-Driven Development (TDD) para entregar software mantenible y de alta calidad."
+      ],
+      "tech": [
+        "PHP",
+        "Symfony",
+        "MySQL",
+        "Doctrine ORM",
+        "Docker",
+        "RabbitMQ",
+        "CQRS"
+      ]
+    },
+    {
+      "company": "Bitban Technologies S.L.",
+      "place": "Madrid, España (Remoto)",
+      "role": "Desarrollador Sénior",
+      "start": {
+        "date": "2020-01",
+        "label": "enero de 2020"
+      },
+      "end": {
+        "date": "2023-10",
+        "label": "octubre de 2023"
+      },
+      "bullets": [
+        "Miembro del Core team en el desarrollo y mantenimiento de bCube CMS, una plataforma de gestión de contenidos para editores y medios de comunicación, con la confianza de grandes cabeceras de España y Latinoamérica como RTVE, Mediaset y Prensa Ibérica.",
+        "Desarrollo de APIs REST y librerías internas utilizando PHP 8 y componentes de Symfony.",
+        "Mentoría a miembros del equipo para mejorar sus habilidades técnicas y conocimiento del producto."
+      ]
+    },
+    {
+      "company": "014 Media S.L.",
+      "place": "Madrid, España",
+      "role": "Desarrollador Sénior",
+      "start": {
+        "date": "2019-01",
+        "label": "enero de 2019"
+      },
+      "end": {
+        "date": "2019-12",
+        "label": "diciembre de 2019"
+      },
+      "bullets": [
+        "Análisis, diseño y desarrollo de aplicaciones web y herramientas internas para una plataforma de publicidad digital dirigida a audiencias segmentadas en entornos experienciales (cine, festivales, universidades, centros comerciales).",
+        "Implementación de prácticas Scrum para optimizar la gestión de proyectos y la colaboración del equipo.",
+        "Configuración de servidores, mentoría al equipo y participación en procesos de selección técnica."
+      ]
+    },
+    {
+      "company": "InterMundial XXI S.L.",
+      "place": "Madrid, España",
+      "role": "Desarrollador Sénior",
+      "start": {
+        "date": "2018-06",
+        "label": "junio de 2018"
+      },
+      "end": {
+        "date": "2018-12",
+        "label": "diciembre de 2018"
+      },
+      "bullets": [
+        "Construcción de APIs RESTful en PHP y MariaDB para la integración con clientes y proveedores de un broker líder en seguros de viaje.",
+        "Diseño e implementación de un framework propio basado en Bash para builds y despliegues automatizados.",
+        "Colaboración con el equipo de infraestructura para planificar y migrar aplicaciones on-premise a la nube.",
+        "Configuración de servidores web y establecimiento de entornos aislados de desarrollo, preproducción y producción.",
+        "Formación al equipo en Git y mejora de los flujos de desarrollo utilizando Git Flow."
+      ]
+    },
+    {
+      "company": "Período Sabático",
+      "place": "EE. UU., Brasil y España",
+      "role": "",
+      "start": {
+        "date": "2016-07",
+        "label": "Julio de 2016"
+      },
+      "end": {
+        "date": "2018-06",
+        "label": "junio de 2018"
+      },
+      "bullets": [
+        "Curso de inglés de invierno en la Florida International University (FIU), EE. UU.",
+        "Prácticas como profesor de inglés durante dos semestres en la Universidade Nove de Julho (UNINOVE), Brasil.",
+        "Curso intensivo de español de cuatro semanas en Enforex Idiomas, España.",
+        "Tres meses dedicados a actualizar conocimientos de programación y prepararse para reincorporarse al mercado laboral en España."
+      ]
+    },
+    {
+      "company": "Zocprint Serviços Gráficos LTDA",
+      "place": "São Paulo, Brasil",
+      "role": "Desarrollador Sénior / DevOps",
+      "start": {
+        "date": "2013-07",
+        "label": "julio de 2013"
+      },
+      "end": {
+        "date": "2016-07",
+        "label": "julio de 2016"
+      },
+      "bullets": [
+        "Mantenimiento y evolución de la plataforma de e-commerce (Symfony, Doctrine, MySQL) para impresión online y personalización de materiales promocionales y productos.",
+        "Optimización del editor WYSIWYG de personalización de productos basado en web, en JavaScript.",
+        "Uso de Solr, Redis, Memcached y RabbitMQ.",
+        "Tras la adquisición de Zocprint por el Grupo Digipix (abril de 2015), lideré la transición tecnológica manteniendo la plataforma web, desarrollando APIs REST para la integración con sistemas de back-office y formando al equipo de infraestructura de Digipix en el stack existente."
+      ]
+    },
+    {
+      "company": "Centro Universitário São Camilo ES",
+      "place": "Cachoeiro de Itapemirim, Brasil",
+      "role": "Programador PHP",
+      "start": {
+        "date": "2011-02",
+        "label": "febrero de 2011"
+      },
+      "end": {
+        "date": "2013-06",
+        "label": "junio de 2013"
+      },
+      "bullets": [
+        "Análisis y desarrollo de sistemas web en PHP y MySQL.",
+        "Responsable de todas las etapas del ciclo de vida de los sistemas online desarrollados por el departamento de TI (toma de requisitos, diseño de bases de datos y arquitectura de sistemas, soporte al usuario y mantenimiento).",
+        "Sistemas de gestión de contenidos, inscripciones online, reservas y hotsites para eventos internos."
+      ]
+    },
+    {
+      "company": "HS Serviços e Soluções Web Ltda",
+      "place": "Cachoeiro de Itapemirim, Brasil",
+      "role": "Desarrollador Web y Técnico de Soporte",
+      "start": {
+        "date": "2010-07",
+        "label": "julio de 2010"
+      },
+      "end": {
+        "date": "2011-01",
+        "label": "enero de 2011"
+      },
+      "bullets": [
+        "Análisis y desarrollo de sistemas web en PHP y MySQL.",
+        "Mantenimiento de scripts y sistemas legados.",
+        "Soporte al cliente en servicios de alojamiento web y reventa en plataformas Linux (cPanel/WHM) y Windows (Plesk)."
+      ]
+    },
+    {
+      "company": "Centro Universitário São Camilo ES",
+      "place": "Cachoeiro de Itapemirim, Brasil",
+      "role": "Desarrollador Web (Becario)",
+      "start": {
+        "date": "2008-08",
+        "label": "agosto de 2008"
+      },
+      "end": {
+        "date": "2010-06",
+        "label": "junio de 2010"
+      },
+      "bullets": [
+        "Análisis y desarrollo de páginas y aplicaciones web en PHP y SQL Server.",
+        "Implementación front-end y back-end.",
+        "Mantenimiento y mejora de sistemas legados."
+      ]
+    },
+    {
+      "company": "Mameri Rochas LTDA",
+      "place": "Rio Novo do Sul, Brasil",
+      "role": "Asistente de Informática",
+      "start": {
+        "date": "2007-10",
+        "label": "octubre de 2007"
+      },
+      "end": {
+        "date": "2008-07",
+        "label": "julio de 2008"
+      },
+      "bullets": [
+        "Gestión de las tecnologías de la información y comunicación de la empresa.",
+        "Mantenimiento de equipos.",
+        "Soporte a los usuarios en el software de gestión empresarial (ERP)."
+      ]
+    },
+    {
+      "company": "Arte & Imagem Informática",
+      "place": "Rio Novo do Sul, Brasil",
+      "role": "Instructor de Informática",
+      "start": {
+        "date": "2005-02",
+        "label": "febrero de 2005"
+      },
+      "end": {
+        "date": "2006-10",
+        "label": "octubre de 2006"
+      },
+      "bullets": [
+        "Formación de alumnos en MS Office, Windows, Internet y otras herramientas.",
+        "Creación y actualización de material didáctico.",
+        "Servicios gráficos.",
+        "Mantenimiento de equipos."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "Técnico Superior en Desarrollo de Aplicaciones Web",
+      "note": "homologado en España",
+      "school": "Universidade Nove de Julho (UNINOVE), Brasil",
+      "start": {
+        "date": "2014",
+        "label": "2014"
+      },
+      "end": {
+        "date": "2016",
+        "label": "2016"
+      },
+      "bullets": [
+        "Título original: Tecnólogo en Análisis y Desarrollo de Sistemas"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "name": "Portugués",
+      "level": "Nativo"
+    },
+    {
+      "name": "Español",
+      "level": "Bilingüe"
+    },
+    {
+      "name": "Inglés",
+      "level": "Competencia profesional completa"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Backend",
+      "items": [
+        "PHP",
+        "Symfony",
+        "MySQL",
+        "MariaDB",
+        "Doctrine ORM"
+      ]
+    },
+    {
+      "group": "Frontend",
+      "items": [
+        "JavaScript",
+        "TypeScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "group": "DevOps y Herramientas",
+      "items": [
+        "Docker",
+        "AWS",
+        "Bash",
+        "Linux",
+        "Nginx",
+        "Apache",
+        "Git",
+        "Git-Flow",
+        "Jenkins",
+        "CI/CD",
+        "RabbitMQ",
+        "Redis",
+        "Memcached",
+        "Solr"
+      ]
+    },
+    {
+      "group": "Metodologías",
+      "items": [
+        "Scrum",
+        "Kanban",
+        "Domain-Driven Design (DDD)",
+        "Arquitectura Hexagonal",
+        "CQRS",
+        "Test-Driven Development (TDD)"
+      ]
+    }
+  ],
+  "updated": {
+    "label": "Actualizado",
+    "date": "2026-12",
+    "text": "diciembre de 2026"
   }
 }
