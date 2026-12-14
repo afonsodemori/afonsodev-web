@@ -31,7 +31,20 @@ export default function layout({ site, locale, t, path, body, nav = true }) {
     <meta property="og:description" content="${esc(t.meta.description)}" />
     <meta property="og:url" content="${esc(url)}" />
     <meta property="og:locale" content="${esc(t.meta.locale)}" />
+    <meta property="og:image" content="${esc(site.origin)}/assets/icons/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${esc(t.profile.name)}" />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="${esc(t.meta.title)}" />
+    <meta name="twitter:description" content="${esc(t.meta.description)}" />
+    <meta name="twitter:image" content="${esc(site.origin)}/assets/icons/og.png" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 64x64" />
+    <link rel="icon" href="/assets/icons/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131417" media="(prefers-color-scheme: dark)" />
     <link rel="stylesheet" href="/assets/css/site.css" />
     <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
   </head>
@@ -46,7 +59,9 @@ export default function layout({ site, locale, t, path, body, nav = true }) {
             (l) =>
               `<li><a href="${esc(l.path)}" hreflang="${esc(l.code)}" lang="${esc(l.code)}"${
                 l.code === locale.code ? ' aria-current="page"' : ''
-              }>${esc(l.label)}</a></li>`,
+              }><span class="lang-label">${esc(l.label)}</span><span class="lang-code" aria-hidden="true">${esc(
+                l.code.toUpperCase(),
+              )}</span></a></li>`,
           )}
         </ul>
       </nav>

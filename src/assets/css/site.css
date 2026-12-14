@@ -229,6 +229,26 @@ a:hover {
   color: var(--text);
 }
 
+/* Narrow screens: language codes instead of names (the names stay for screen readers). */
+.lang-code {
+  display: none;
+}
+
+@media (max-width: 30rem) {
+  .lang-code {
+    display: inline;
+  }
+
+  .lang-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 .lang-nav a[aria-current='page'] {
   background: var(--accent-soft);
   color: var(--accent);
