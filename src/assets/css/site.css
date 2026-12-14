@@ -1,15 +1,28 @@
 /*
  * Site styles: sticky top bar, one reading column, "On this page" links in a right-hand column on wide screens.
- * Light and dark follow the system setting. No framework, no web fonts.
+ * Light and dark follow the system setting. No framework; one self-hosted font (Inter, OFL, in assets/fonts/).
  */
+
+/* ---------- Fonts ---------- */
+
+/* Variable Inter, Latin subset from Google Fonts. Preloaded in layout.mjs. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/assets/fonts/inter-latin-wght.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 /* ---------- Tokens ---------- */
 
 :root {
   color-scheme: light dark;
 
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
   --bg: #ffffff;
   --bg-subtle: #f6f7f9;

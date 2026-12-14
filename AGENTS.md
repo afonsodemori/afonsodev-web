@@ -11,7 +11,7 @@ Static site for afonso.dev, also served in production at afonsodemori.com (never
 - The resume keys in the locale files (`profile`, `experience`, `education`, `languages`, `skills`, `updated` and the section labels in `ui`) come from `scripts/import-resume.mjs`. Change the published Markdown resume and run `make import-resume`; don't edit those keys by hand.
 - `src/templates/`: page templates, JS functions returning HTML strings. Escape every interpolated value with `esc()` from `src/lib/html.mjs`.
 - Experience shows the 3 most recent jobs (`RECENT_JOBS` in `src/templates/page.mjs`); the rest sit in a `<details class="earlier">` that is closed by default but always in the HTML. `src/assets/js/page.js` opens it for printing.
-- `src/assets/`: CSS, JS, app icons and the sharing image (`icons/og.png`), copied to `dist/assets/`. `favicon.ico`, `apple-touch-icon.png` and `manifest.json` are in `public/`, at the site root.
+- `src/assets/`: CSS, JS, the Inter font (`fonts/`, variable, Latin subset, OFL; preloaded in `layout.mjs`), app icons and the sharing image (`icons/og.png`), copied to `dist/assets/`. `favicon.ico`, `apple-touch-icon.png` and `manifest.json` are in `public/`, at the site root.
 - `src/assets/js/contact.js`: the contact form. Pages served from a production host (`afonso.dev`, `afonsodemori.com`; never `www`) post to `https://api.afonso.dev/contact`; every other host, `make preview` included, posts to `https://api.staging.afonso.dev/contact`. Hosts and Turnstile site keys are at the top of the file.
 - `public/`: files copied to `dist/` as they are, including the go-import pages for the Go projects (`api`, `fns-cli`, …).
 - `dist/`: build output that nginx serves (gitignored). Don't edit it directly.
@@ -29,7 +29,6 @@ Static site for afonso.dev, also served in production at afonsodemori.com (never
 - `make preview`: serve `dist/` with the production site config at http://localhost:8080.
 - The devcontainer has no Docker. Check changes with `make check`, `make preview` and `curl`, not by building the image.
 - Playwright (global, with Chromium) is in the devcontainer for browser checks against `make preview`. An ES module can't `import` a global package: load it with `createRequire(globalRoot + '/')('playwright')`, where `globalRoot` is the output of `npm root -g`.
-- The devcontainer's `system-ui` font has no bold, so screenshots show every weight as regular. To check weights, inject `:root { --font-sans: FreeSans, sans-serif; }` into the page.
 
 ## CI
 
