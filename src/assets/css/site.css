@@ -467,6 +467,110 @@ article ul:last-child {
   font-weight: 400;
 }
 
+/* ---------- Earlier career (collapsed by default) ---------- */
+
+/* The block carries the timeline line, so it runs on from the last recent job through the toggle. */
+.earlier {
+  padding: 1rem 0 0;
+  border-left: 2px solid var(--border);
+}
+
+.earlier > article {
+  border-left: 0;
+  padding-top: 1.25rem;
+}
+
+.earlier > article::before {
+  top: calc(1.25rem + 0.4rem);
+}
+
+.earlier > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  margin-left: 1.25rem;
+  color: var(--accent);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+/* While open, the toggle sticks under the header, so "hide" is always at hand while reading the earlier jobs. */
+.earlier[open] > summary {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 2;
+  width: auto;
+  margin-left: 0;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.earlier > summary {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.earlier > summary::-webkit-details-marker {
+  display: none;
+}
+
+.earlier > summary:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+/* Chevron: points down when closed, up when open. */
+.earlier > summary::after {
+  content: '';
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.15em) rotate(45deg);
+}
+
+.earlier[open] > summary::after {
+  transform: translateY(0.15em) rotate(-135deg);
+}
+
+.earlier:not([open]) .earlier-hide,
+.earlier[open] .earlier-show {
+  display: none;
+}
+
+/* Slide open and closed, on screen only: printing must never catch it halfway. Browsers without these features
+   open and close instantly. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  .earlier::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      block-size 0.35s ease,
+      content-visibility 0.35s allow-discrete;
+  }
+
+  .earlier[open]::details-content {
+    block-size: auto;
+  }
+
+  .earlier > summary::after {
+    transition: transform 0.2s ease;
+  }
+
+  /* Set by assets/js/page.js while printing. */
+  .printing .earlier::details-content {
+    transition: none;
+  }
+}
+
 /* ---------- Contact form ---------- */
 
 form {
@@ -632,6 +736,16 @@ form[aria-busy='true'] button {
   }
 
   article::before {
+    display: none;
+  }
+
+  /* The whole career prints (assets/js/page.js opens it), without the toggle. */
+  .earlier {
+    padding: 0;
+    border-left: 0;
+  }
+
+  .earlier > summary {
     display: none;
   }
 

@@ -16,7 +16,9 @@
     "technologies": "Technologies",
     "education": "Education",
     "languages": "Languages",
-    "skills": "Skills"
+    "skills": "Skills",
+    "earlierShow": "See earlier career",
+    "earlierHide": "Hide earlier career"
   },
   "profile": {
     "name": "Afonso de Mori",

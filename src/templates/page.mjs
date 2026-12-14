@@ -11,6 +11,32 @@ const pairs = (items) =>
 
 const bullets = (items) => (items?.length ? `<ul>${each(items, (b) => `<li>${esc(b)}</li>`)}</ul>` : '');
 
+/** Jobs always shown; the rest go in a collapsed "earlier career" block. */
+const RECENT_JOBS = 3;
+
+const job = (t, job) => `<article>
+          <h3>${esc(job.role || job.company)}</h3>
+          <p class="meta">${job.role ? `${esc(job.company)} · ` : ''}${esc(job.place)} · ${period(t, job)}</p>
+          ${bullets(job.bullets)}
+          ${job.tech?.length ? `<p><strong>${esc(t.ui.technologies)}:</strong> ${esc(job.tech.join(', '))}</p>` : ''}
+        </article>`;
+
+function experience(t) {
+  const recent = t.experience.slice(0, RECENT_JOBS);
+  const earlier = t.experience.slice(RECENT_JOBS);
+  return `${each(recent, (j) => job(t, j))}${
+    earlier.length
+      ? `
+        <details class="earlier">
+          <summary><span class="earlier-show">${esc(t.ui.earlierShow)}</span><span class="earlier-hide">${esc(
+            t.ui.earlierHide,
+          )}</span></summary>
+          ${each(earlier, (j) => job(t, j))}
+        </details>`
+      : ''
+  }`;
+}
+
 /**
  * The single page of each language: profile, resume sections and contact form.
  * @param {{ t: object }} ctx
@@ -34,15 +60,7 @@ export default function page({ t }) {
 
       <section aria-labelledby="experience">
         <h2 id="experience">${esc(t.ui.experience)}</h2>
-        ${each(
-          t.experience,
-          (job) => `<article>
-          <h3>${esc(job.role || job.company)}</h3>
-          <p class="meta">${job.role ? `${esc(job.company)} · ` : ''}${esc(job.place)} · ${period(t, job)}</p>
-          ${bullets(job.bullets)}
-          ${job.tech?.length ? `<p><strong>${esc(t.ui.technologies)}:</strong> ${esc(job.tech.join(', '))}</p>` : ''}
-        </article>`,
-        )}
+        ${experience(t)}
       </section>
 
       <section aria-labelledby="education">
@@ -94,5 +112,6 @@ export default function page({ t }) {
         </form>
         <p>${esc(t.contact.emailInstead)} <a href="${esc(email.href)}">${esc(email.text)}</a></p>
       </section>
-      <script src="/assets/js/contact.js" defer></script>`;
+      <script src="/assets/js/contact.js" defer></script>
+      <script src="/assets/js/page.js" defer></script>`;
 }

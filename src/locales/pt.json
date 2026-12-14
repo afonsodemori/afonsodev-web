@@ -16,7 +16,9 @@
     "technologies": "Tecnologias",
     "education": "Formação",
     "languages": "Idiomas",
-    "skills": "Competências"
+    "skills": "Competências",
+    "earlierShow": "Ver experiências anteriores",
+    "earlierHide": "Ocultar experiências anteriores"
   },
   "contact": {
     "name": "Nome",
