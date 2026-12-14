@@ -23,7 +23,7 @@
   "contact": {
     "name": "Nombre",
     "email": "Correo electrónico",
-    "subject": "Asunto",
+    "subject": "Contacto a través del formulario en afonso.dev",
     "message": "Mensaje",
     "submit": "Enviar mensaje",
     "emailInstead": "¿Prefieres el correo? Escríbeme a",

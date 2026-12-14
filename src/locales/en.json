@@ -55,7 +55,7 @@
   "contact": {
     "name": "Name",
     "email": "Email",
-    "subject": "Subject",
+    "subject": "Contact via form on afonso.dev",
     "message": "Message",
     "submit": "Send message",
     "emailInstead": "Prefer email? Write to",

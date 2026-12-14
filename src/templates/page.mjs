@@ -98,10 +98,7 @@ export default function page({ t }) {
             <label for="contact-email">${esc(t.contact.email)}</label>
             <input id="contact-email" name="email" type="email" autocomplete="email" required />
           </p>
-          <p>
-            <label for="contact-subject">${esc(t.contact.subject)}</label>
-            <input id="contact-subject" name="subject" type="text" required />
-          </p>
+          <input name="subject" type="hidden" value="${esc(t.contact.subject)}" />
           <p>
             <label for="contact-message">${esc(t.contact.message)}</label>
             <textarea id="contact-message" name="message" rows="8" required></textarea>
