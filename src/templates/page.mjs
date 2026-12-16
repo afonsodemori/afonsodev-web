@@ -137,6 +137,5 @@ export default function page({ t, locale }) {
         </form>
         <p>${esc(t.contact.emailInstead)} <a href="${esc(email.href)}">${esc(email.text)}</a></p>
       </section>
-      <script src="/assets/js/contact.js" defer></script>
-      <script src="/assets/js/page.js" defer></script>`;
+      <script src="/assets/js/contact.js" defer></script>`;
 }

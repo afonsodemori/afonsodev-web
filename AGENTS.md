@@ -5,6 +5,7 @@ Static site for afonso.dev, also served in production at afonsodemori.com (never
 ## Layout
 
 - One page per language: `/` (English, default), `/es`, `/pt`. Profile, resume and contact form are all on it.
+- `/` sends readers to `/es` or `/pt` by their `lang` cookie, else their browser's Accept-Language, and stores the detected language in that cookie (the `map`s and `location = /` in `nginx/default.conf`). Clicking a language in the header sets the cookie (`src/assets/js/page.js`).
 - Canonical URLs, hreflang links and the sitemap always use `https://afonso.dev` (`site.origin` in `scripts/build.mjs`), whichever domain serves the page, so search engines list only afonso.dev.
 - `scripts/build.mjs`: the build, plain Node with no dependencies (version in `.nvmrc`). No `package.json`.
 - `src/locales/{en,es,pt}.json`: all text, resume data included. English is the fallback: a key missing in `es`/`pt` uses the `en` value.

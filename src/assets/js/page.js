@@ -1,7 +1,16 @@
-// Small enhancements for the collapsed "earlier career" section. The page works without this file.
+// Small enhancements: remembering the chosen language and the collapsed "earlier career" section. The page works
+// without this file.
 
 (() => {
   const root = document.documentElement;
+
+  // Choosing a language in the header remembers it, so nginx stops sending "/" to the browser's language (see the
+  // `lang` maps in nginx/default.conf).
+  for (const link of document.querySelectorAll('.lang-nav a[hreflang]')) {
+    link.addEventListener('click', () => {
+      document.cookie = `lang=${link.hreflang}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`;
+    });
+  }
 
   // Closing from far down the list: bring the toggle back into view instead of leaving the reader below the
   // collapsed section.
