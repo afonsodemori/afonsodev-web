@@ -1,0 +1,382 @@
+{
+  "meta": {
+    "lang": "en",
+    "locale": "en_US",
+    "title": "Afonso de Mori - Software Engineer - Spain",
+    "description": "Afonso de Mori, Software Engineer in Spain with 18+ years of backend experience."
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "onThisPage": "On this page",
+    "language": "Language",
+    "contact": "Contact",
+    "present": "Present",
+    "profile": "Profile",
+    "experience": "Experience",
+    "technologies": "Technologies",
+    "education": "Education",
+    "languages": "Languages",
+    "skills": "Skills",
+    "earlierShow": "See earlier career",
+    "earlierHide": "Hide earlier career",
+    "download": "Download resume",
+    "openGoogleDocs": "Open in Google Docs"
+  },
+  "profile": {
+    "name": "Afonso de Mori",
+    "fullName": "Afonso de Mori Ayres da Silva",
+    "headline": "Software Engineer",
+    "details": [
+      {
+        "label": "Location",
+        "text": "Fuentesaúco, Spain (Fully remote only)"
+      },
+      {
+        "label": "Email",
+        "text": "me@afonso.dev",
+        "href": "mailto:me@afonso.dev"
+      },
+      {
+        "label": "Phone",
+        "text": "+34 602 443 854 (WhatsApp available)",
+        "href": "tel:+34602443854"
+      },
+      {
+        "label": "LinkedIn",
+        "text": "https://www.linkedin.com/in/afonsodemori/",
+        "href": "https://www.linkedin.com/in/afonsodemori/"
+      },
+      {
+        "label": "GitHub",
+        "text": "https://github.com/afonsodemori",
+        "href": "https://github.com/afonsodemori"
+      }
+    ],
+    "summary": "Backend Software Engineer with 18+ years of experience, specializing in PHP, Symfony, and MySQL. Experienced in DevOps practices and frontend technologies, with a focus on clean architecture and maintainability. Committed to continuous learning and technical excellence."
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "subject": "Contact via form on afonso.dev",
+    "message": "Message",
+    "submit": "Send message",
+    "emailInstead": "Prefer email? Write to",
+    "messages": {
+      "submitting": "Sending...",
+      "success": "Your message was sent successfully!",
+      "failure": "Failed to submit. Please try again.",
+      "unexpected": "An error occurred. Please try again.",
+      "missingFields": "Please fill in all required fields.",
+      "invalidEmail": "Invalid email address",
+      "captchaInvalid": "Verification failed. Please try again.",
+      "captchaMissing": "Missing verification. Please complete the challenge.",
+      "loadError": "The spam check couldn't load, so the form can't be sent. Please email me instead."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist.",
+    "back": "Go to the home page"
+  },
+  "experience": [
+    {
+      "company": "Platinium Group S.A.M.",
+      "place": "Monaco (Remote)",
+      "role": "Senior Backend Developer",
+      "start": {
+        "date": "2023-10",
+        "label": "October 2023"
+      },
+      "end": {
+        "date": "2026-06",
+        "label": "June 2026"
+      },
+      "bullets": [
+        "Core team member developing and maintaining the main API (PHP 8.4, Symfony 7.4) and multiple clients and libraries (PHP 7.4–8.4) for a global ticketing platform used by major sports industry brands.",
+        "Apply Domain-Driven Design (DDD), Hexagonal Architecture, SOLID principles, and Test-Driven Development (TDD) to deliver maintainable, high-quality software."
+      ],
+      "tech": [
+        "PHP",
+        "Symfony",
+        "MySQL",
+        "Doctrine ORM",
+        "Docker",
+        "RabbitMQ",
+        "CQRS"
+      ]
+    },
+    {
+      "company": "Bitban Technologies S.L.",
+      "place": "Madrid, Spain (Remote)",
+      "role": "Senior Developer",
+      "start": {
+        "date": "2020-01",
+        "label": "January 2020"
+      },
+      "end": {
+        "date": "2023-10",
+        "label": "October 2023"
+      },
+      "bullets": [
+        "Core team member developing and maintaining bCube CMS, a content management platform for publishers and media companies, trusted by major outlets in Spain and Latin America such as RTVE, Mediaset, and Prensa Ibérica.",
+        "Built REST APIs and internal libraries using PHP 8 and Symfony components.",
+        "Mentored team members to improve programming skills and product knowledge."
+      ]
+    },
+    {
+      "company": "014 Media S.L.",
+      "place": "Madrid, Spain",
+      "role": "Senior Developer",
+      "start": {
+        "date": "2019-01",
+        "label": "January 2019"
+      },
+      "end": {
+        "date": "2019-12",
+        "label": "December 2019"
+      },
+      "bullets": [
+        "Analyzed, designed, and developed web applications and internal tools for a digital advertising platform targeting segmented audiences across experiential environments (cinema, festivals, universities, shopping centers).",
+        "Implemented Scrum practices to optimize project management and team collaboration.",
+        "Configured servers, mentored team members, and contributed to technical hiring processes."
+      ]
+    },
+    {
+      "company": "InterMundial XXI S.L.",
+      "place": "Madrid, Spain",
+      "role": "Senior Developer",
+      "start": {
+        "date": "2018-06",
+        "label": "June 2018"
+      },
+      "end": {
+        "date": "2018-12",
+        "label": "December 2018"
+      },
+      "bullets": [
+        "Built RESTful APIs in PHP and MariaDB to integrate with customers and suppliers for a leading travel insurance broker.",
+        "Designed and built a custom Bash-based framework for automated builds and deployments.",
+        "Collaborated with the infrastructure team to plan and migrate applications from on-premise to the cloud.",
+        "Configured web servers and established isolated testing, staging, and production environments.",
+        "Trained team members on Git and improved development workflows using Git Flow."
+      ]
+    },
+    {
+      "company": "Sabbatical Period",
+      "place": "USA, Brazil, and Spain",
+      "role": "",
+      "start": {
+        "date": "2016-07",
+        "label": "July 2016"
+      },
+      "end": {
+        "date": "2018-06",
+        "label": "June 2018"
+      },
+      "bullets": [
+        "Winter English language program at Florida International University (FIU), USA.",
+        "English Teaching Intern for two semesters at Universidade Nove de Julho (UNINOVE), Brazil.",
+        "Intensive four-week Spanish language program at Enforex Idiomas, Spain.",
+        "Three months dedicated to updating programming skills and preparing to re-enter the job market in Spain."
+      ]
+    },
+    {
+      "company": "Zocprint Serviços Gráficos LTDA",
+      "place": "São Paulo, Brazil",
+      "role": "Senior Developer / DevOps",
+      "start": {
+        "date": "2013-07",
+        "label": "July 2013"
+      },
+      "end": {
+        "date": "2016-07",
+        "label": "July 2016"
+      },
+      "bullets": [
+        "Maintained and evolved the e-commerce platform (Symfony, Doctrine, MySQL) for online printing and self-service customization of promotional materials and products.",
+        "Optimized the web-based WYSIWYG product customization editor in JavaScript.",
+        "Worked with Solr, Redis, Memcached, and RabbitMQ.",
+        "Following Zocprint's acquisition by Digipix Group (April 2015), drove the technology transition by maintaining the web platform, developing REST APIs for back-office integration, and training Digipix's infrastructure team on the existing stack."
+      ]
+    },
+    {
+      "company": "Centro Universitário São Camilo ES",
+      "place": "Cachoeiro de Itapemirim, Brazil",
+      "role": "PHP Programmer",
+      "start": {
+        "date": "2011-02",
+        "label": "February 2011"
+      },
+      "end": {
+        "date": "2013-06",
+        "label": "June 2013"
+      },
+      "bullets": [
+        "Analysis and development of web systems using PHP and MySQL.",
+        "Responsible for all stages of the lifecycle of online systems developed by the IT department (requirements gathering, database and system architecture design, user support, and maintenance).",
+        "Content management systems, online subscriptions, scheduling, and hotsites for internal events."
+      ]
+    },
+    {
+      "company": "HS Serviços e Soluções Web Ltda",
+      "place": "Cachoeiro de Itapemirim, Brazil",
+      "role": "Web Developer and Support Technician",
+      "start": {
+        "date": "2010-07",
+        "label": "July 2010"
+      },
+      "end": {
+        "date": "2011-01",
+        "label": "January 2011"
+      },
+      "bullets": [
+        "System analysis and development using PHP and MySQL.",
+        "Maintenance of legacy scripts and systems.",
+        "Customer support in web hosting and reselling on Linux (cPanel/WHM) and Windows (Plesk) platforms."
+      ]
+    },
+    {
+      "company": "Centro Universitário São Camilo ES",
+      "place": "Cachoeiro de Itapemirim, Brazil",
+      "role": "Web Developer (Trainee)",
+      "start": {
+        "date": "2008-08",
+        "label": "August 2008"
+      },
+      "end": {
+        "date": "2010-06",
+        "label": "June 2010"
+      },
+      "bullets": [
+        "Analysis and development of web pages and applications using PHP and SQL Server.",
+        "Front-end and back-end implementation.",
+        "Maintenance and improvement of legacy systems."
+      ]
+    },
+    {
+      "company": "Mameri Rochas LTDA",
+      "place": "Rio Novo do Sul, Brazil",
+      "role": "IT Assistant",
+      "start": {
+        "date": "2007-10",
+        "label": "October 2007"
+      },
+      "end": {
+        "date": "2008-07",
+        "label": "July 2008"
+      },
+      "bullets": [
+        "Information and communications technology management.",
+        "Hardware maintenance.",
+        "User support in the enterprise resource planning (ERP) software."
+      ]
+    },
+    {
+      "company": "Arte & Imagem Informática",
+      "place": "Rio Novo do Sul, Brazil",
+      "role": "Computer Trainer",
+      "start": {
+        "date": "2005-02",
+        "label": "February 2005"
+      },
+      "end": {
+        "date": "2006-10",
+        "label": "October 2006"
+      },
+      "bullets": [
+        "Training students in MS Office, Windows, Internet, and other tools.",
+        "Creating and updating teaching materials.",
+        "Graphic services.",
+        "Hardware maintenance."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "Higher Technician in Web Application Development",
+      "note": "recognized in Spain",
+      "school": "Universidade Nove de Julho (UNINOVE), Brazil",
+      "start": {
+        "date": "2014",
+        "label": "2014"
+      },
+      "end": {
+        "date": "2016",
+        "label": "2016"
+      },
+      "bullets": [
+        "Original Brazilian degree: Technologist in Systems Analysis and Development"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "name": "Portuguese",
+      "level": "Native"
+    },
+    {
+      "name": "Spanish",
+      "level": "Bilingual proficiency"
+    },
+    {
+      "name": "English",
+      "level": "Full professional proficiency"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Backend",
+      "items": [
+        "PHP",
+        "Symfony",
+        "MySQL",
+        "MariaDB",
+        "Doctrine ORM"
+      ]
+    },
+    {
+      "group": "Frontend",
+      "items": [
+        "JavaScript",
+        "TypeScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "group": "DevOps & Tools",
+      "items": [
+        "Docker",
+        "AWS",
+        "Bash",
+        "Linux",
+        "Nginx",
+        "Apache",
+        "Git",
+        "Git-Flow",
+        "Jenkins",
+        "CI/CD",
+        "RabbitMQ",
+        "Redis",
+        "Memcached",
+        "Solr"
+      ]
+    },
+    {
+      "group": "Methodologies",
+      "items": [
+        "Scrum",
+        "Kanban",
+        "Domain-Driven Design (DDD)",
+        "Hexagonal Architecture",
+        "CQRS",
+        "Test-Driven Development (TDD)"
+      ]
+    }
+  ],
+  "updated": {
+    "label": "Updated",
+    "date": "2026-12",
+    "text": "December 2026"
+  }
+}

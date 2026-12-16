@@ -29,6 +29,10 @@ jobs:
           slug=$(printf '%s' "$GITHUB_REF_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9._-]+/-/g; s/^[-.]+//; s/[-.]+$//' | cut -c1-100)
           echo "tag=${slug}-${GITHUB_SHA::7}" >>"$GITHUB_OUTPUT"
 
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+
       - run: make build
 
       - name: Write dist/health.json
@@ -109,7 +113,7 @@ jobs:
           for _ in $(seq 1 20); do curl -fsS -o /dev/null localhost:8080/ && break; sleep 0.5; done
           curl -fsS -o /dev/null localhost:8080/
           curl -fsS localhost:8080/health.json | jq -e --arg tag "$TAG" '.version == $tag'
-          curl -sI localhost:8080/cv | tr -d '\r' | tee /dev/stderr | grep -qx 'Location: /resume'
+          curl -sI localhost:8080/cv | tr -d '\r' | tee /dev/stderr | grep -qx 'Location: /'
 
       - name: Build and push
         uses: docker/build-push-action@v7
