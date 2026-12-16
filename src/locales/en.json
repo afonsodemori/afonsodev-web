@@ -18,7 +18,9 @@
     "languages": "Languages",
     "skills": "Skills",
     "earlierShow": "See earlier career",
-    "earlierHide": "Hide earlier career"
+    "earlierHide": "Hide earlier career",
+    "download": "Download resume",
+    "openGoogleDocs": "Open in Google Docs"
   },
   "profile": {
     "name": "Afonso de Mori",

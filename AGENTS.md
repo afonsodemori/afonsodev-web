@@ -10,7 +10,9 @@ Static site for afonso.dev, also served in production at afonsodemori.com (never
 - `src/locales/{en,es,pt}.json`: all text, resume data included. English is the fallback: a key missing in `es`/`pt` uses the `en` value.
 - The resume keys in the locale files (`profile`, `experience`, `education`, `languages`, `skills`, `updated` and the section labels in `ui`) come from `scripts/import-resume.mjs`. Change the published Markdown resume and run `make import-resume`; don't edit those keys by hand.
 - `src/templates/`: page templates, JS functions returning HTML strings. Escape every interpolated value with `esc()` from `src/lib/html.mjs`.
+- Links to other sites, and site paths that redirect to one (`/resume.pdf`, …), open in a new tab: add `NEW_TAB` from `src/lib/html.mjs`.
 - Experience shows the 3 most recent jobs (`RECENT_JOBS` in `src/templates/page.mjs`); the rest sit in a `<details class="earlier">` that is closed by default but always in the HTML. `src/assets/js/page.js` opens it for printing.
+- The intro links the current language's resume files (`FORMATS` in `src/templates/page.mjs`) and its Google Docs copy through the short `/<lang>/resume.<ext>` paths in `nginx/redirects.conf`.
 - `src/assets/`: CSS, JS, the Inter font (`fonts/`, variable, Latin subset, OFL; preloaded in `layout.mjs`), app icons and the sharing image (`icons/og.png`), copied to `dist/assets/`. `favicon.ico`, `apple-touch-icon.png` and `manifest.json` are in `public/`, at the site root.
 - `src/assets/js/contact.js`: the contact form. Pages served from a production host (`afonso.dev`, `afonsodemori.com`; never `www`) post to `https://api.afonso.dev/contact`; every other host, `make preview` included, posts to `https://api.staging.afonso.dev/contact`. Hosts and Turnstile site keys are at the top of the file.
 - `public/`: files copied to `dist/` as they are, including the go-import pages for the Go projects (`api`, `fns-cli`, …).

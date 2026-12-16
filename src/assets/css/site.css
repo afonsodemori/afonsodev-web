@@ -421,6 +421,66 @@ dd {
   font-size: 0.9375rem;
 }
 
+/* ---------- Resume downloads ---------- */
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 4.5rem;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 2);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.btn:hover {
+  border-color: var(--text-muted);
+  color: var(--text);
+  background: var(--bg-subtle);
+}
+
+.btn--primary,
+.btn--primary:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn--primary:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.gdocs {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 30rem) {
+  .btn {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 0.5rem;
+  }
+
+  .btn--primary {
+    flex-basis: 100%;
+  }
+}
+
 @media (max-width: 30rem) {
   dl {
     grid-template-columns: minmax(0, 1fr);
@@ -714,7 +774,9 @@ form[aria-busy='true'] button {
   .site-header,
   .toc,
   section:has(> form),
-  form {
+  form,
+  .downloads,
+  .gdocs {
     display: none;
   }
 

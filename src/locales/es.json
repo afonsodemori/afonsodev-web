@@ -18,7 +18,9 @@
     "languages": "Idiomas",
     "skills": "Habilidades",
     "earlierShow": "Ver experiencias anteriores",
-    "earlierHide": "Ocultar experiencias anteriores"
+    "earlierHide": "Ocultar experiencias anteriores",
+    "download": "Descargar currículum",
+    "openGoogleDocs": "Abrir en Google Docs"
   },
   "contact": {
     "name": "Nombre",

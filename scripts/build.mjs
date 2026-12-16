@@ -54,7 +54,7 @@ const translations = Object.fromEntries(
 // 3. One page per language.
 for (const locale of site.locales) {
   const t = translations[locale.code];
-  write(locale.file, layout({ site, locale, t, path: locale.path, body: page({ t }) }));
+  write(locale.file, layout({ site, locale, t, path: locale.path, body: page({ t, locale }) }));
 }
 
 // 4. 404 page (English).

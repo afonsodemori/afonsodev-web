@@ -1,4 +1,4 @@
-import { esc, each } from '../lib/html.mjs';
+import { esc, each, NEW_TAB } from '../lib/html.mjs';
 
 /** `<time>` for a { date, label } pair from the locale file. */
 const time = (d) => `<time datetime="${esc(d.date)}">${esc(d.label)}</time>`;
@@ -37,11 +37,33 @@ function experience(t) {
   }`;
 }
 
+/** Resume formats offered for download; the first is the highlighted one. Paths are in nginx/redirects.conf. */
+const FORMATS = ['pdf', 'docx', 'md', 'txt'];
+
+const DOWNLOAD_ICON = `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg>`;
+
+/** Download links for the current language's resume, e.g. /es/resume.pdf, plus its Google Docs copy. */
+function downloads(t, locale) {
+  const prefix = locale.path === '/' ? '' : locale.path;
+  return `<div class="downloads" role="group" aria-label="${esc(t.ui.download)}">
+          ${each(
+            FORMATS,
+            (ext, i) =>
+              `<a class="btn${i === 0 ? ' btn--primary' : ''}" href="${esc(`${prefix}/resume.${ext}`)}"${NEW_TAB}>${
+                i === 0 ? DOWNLOAD_ICON : ''
+              }${esc(ext.toUpperCase())}</a>`,
+          )}
+        </div>
+        <p class="gdocs"><a href="${esc(`${prefix}/resume.gdocs`)}"${NEW_TAB}>${esc(
+          t.ui.openGoogleDocs,
+        )} <span aria-hidden="true">↗</span></a></p>`;
+}
+
 /**
  * The single page of each language: profile, resume sections and contact form.
- * @param {{ t: object }} ctx
+ * @param {{ t: object, locale: object }} ctx
  */
-export default function page({ t }) {
+export default function page({ t, locale }) {
   const { profile } = t;
   const email = profile.details.find((d) => d.href?.startsWith('mailto:'));
 
@@ -49,8 +71,14 @@ export default function page({ t }) {
         <h1 id="name">${esc(profile.fullName)}</h1>
         <p class="headline">${esc(profile.headline)}</p>
         ${pairs(
-          profile.details.map((d) => [d.label, d.href ? `<a href="${esc(d.href)}">${esc(d.text)}</a>` : esc(d.text)]),
+          profile.details.map((d) => [
+            d.label,
+            d.href
+              ? `<a href="${esc(d.href)}"${d.href.startsWith('https://') ? NEW_TAB : ''}>${esc(d.text)}</a>`
+              : esc(d.text),
+          ]),
         )}
+        ${downloads(t, locale)}
       </section>
 
       <section aria-labelledby="profile">
