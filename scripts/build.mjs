@@ -1,8 +1,12 @@
 // Builds the static site into dist/: copies public/ and src/assets/, renders one page per language,
 // the 404 page and sitemap.xml. No dependencies: run with `node scripts/build.mjs` (or `make build`).
+//
+// Every `/assets/...` reference in the pages, the CSS and manifest.json gets a `?v=<content hash>`, so nginx can let
+// browsers cache assets for a year: a changed file gets a new URL.
 
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import layout from '../src/templates/layout.mjs';
@@ -33,17 +37,47 @@ function merge(base, override) {
 }
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
+/** Content hash of each file under dist/assets/, by URL path, e.g. '/assets/css/site.css' → '3f9a1c2b'. */
+const versions = new Map();
+const hash = (content) => createHash('sha256').update(content).digest('hex').slice(0, 8);
+
+/** Adds `?v=<hash>` to every `/assets/...` URL in `text`. Fails on a file that doesn't exist or isn't hashed yet. */
+function versionAssets(text, file) {
+  return text.replace(/\/assets\/[\w./-]+/g, (url) => {
+    if (!versions.has(url)) throw new Error(`${file}: ${url} is not a built asset`);
+    return `${url}?v=${versions.get(url)}`;
+  });
+}
+
 function write(file, content) {
   const target = join(DIST, file);
   mkdirSync(dirname(target), { recursive: true });
-  writeFileSync(target, content);
+  writeFileSync(target, /\.(html|json)$/.test(file) ? versionAssets(content, file) : content);
   console.log(`  dist/${file}`);
 }
 
-// 1. Start clean and copy static files.
+// 1. Start clean, copy static files and version the assets. CSS goes last: its url()s point at fonts and icons, so
+//    those must be hashed before the CSS is rewritten and hashed.
 rmSync(DIST, { recursive: true, force: true });
 cpSync(join(ROOT, 'public'), DIST, { recursive: true });
 cpSync(join(ROOT, 'src/assets'), join(DIST, 'assets'), { recursive: true });
+{
+  const files = readdirSync(join(DIST, 'assets'), { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name))
+    .sort((a, b) => (extname(a) === '.css') - (extname(b) === '.css'));
+  for (const path of files) {
+    const url = '/' + relative(DIST, path);
+    let content = readFileSync(path);
+    if (extname(path) === '.css') {
+      content = versionAssets(content.toString(), url);
+      writeFileSync(path, content);
+    }
+    versions.set(url, hash(content));
+  }
+  const manifest = 'manifest.json';
+  if (existsSync(join(DIST, manifest))) write(manifest, readFileSync(join(DIST, manifest), 'utf8'));
+}
 
 // 2. Load translations, English as fallback.
 const fallback = readJson('src/locales/en.json');
